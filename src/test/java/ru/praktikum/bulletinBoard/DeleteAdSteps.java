@@ -55,7 +55,7 @@ public class DeleteAdSteps {
     @And("Ad card is opened")
     public void openAdCard() {
         Selenide.refresh();
-        card = mainPage.getAdByName(ad.get("name"));
+        card = mainPage.tryToFindElementByName(ad.get("name"));
         boolean isExists = card.shouldBe(Condition.visible).exists();
 
         if (isExists) {
@@ -73,6 +73,7 @@ public class DeleteAdSteps {
     @Then("card is not on the main page")
     public void updatedAdIsOnTheMainPage() {
         Selenide.refresh();
+        card = mainPage.tryToFindElementByName(ad.get("name"));
 
         assertTrue(!card.exists());
     }

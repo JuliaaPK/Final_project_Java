@@ -54,7 +54,7 @@ public class EditAdSteps {
     public void editAd() {
         newName = Actions.generateName();
         Selenide.refresh();
-        SelenideElement oldAd = mainPage.getAdByName(ad.get("name")).shouldBe(Condition.visible);
+        SelenideElement oldAd = mainPage.tryToFindElementByName(ad.get("name")).shouldBe(Condition.visible);
         oldAd.click();
         adInfoPage.clickOnEditButton();
         postAnAdPage.fillAdNameField(newName);
@@ -65,7 +65,7 @@ public class EditAdSteps {
     @Step("Проверка успешного обновления названия объявления")
     @Then("updated name of ad appears on the main page")
     public void updatedAdIsOnTheMainPage() {
-        SelenideElement updatedAd = mainPage.getAdByName(newName);
+        SelenideElement updatedAd = mainPage.tryToFindElementByName(newName);
         boolean isPresent = updatedAd.shouldBe(Condition.visible).exists();
 
         if (isPresent) {

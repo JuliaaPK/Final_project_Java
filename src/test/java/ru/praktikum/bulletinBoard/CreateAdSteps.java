@@ -57,7 +57,7 @@ public class CreateAdSteps {
     @Step("Проверка успешного создания объявления")
     @Then("the name of ad appears on the main page")
     public void adIsOnTheMainPage() {
-        SelenideElement ad = mainPage.getAdByName(nameOfAd);
+        SelenideElement ad = mainPage.tryToFindElementByName(nameOfAd);
         boolean isPresent = ad.shouldBe(Condition.visible).exists();
 
         if (isPresent) {

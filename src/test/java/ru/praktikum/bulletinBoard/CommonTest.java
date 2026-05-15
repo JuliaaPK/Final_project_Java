@@ -15,7 +15,6 @@ public class CommonTest {
     @Before
     public void setUp() {
         RestAssured.baseURI = Urls.BASE_URL;
-        System.setProperty("webdriver.chrome.driver", "C:\\WebDriver\\bin\\chromedriver.exe");
         open(Urls.BASE_URL);
         user = UserCreator.createUser();
     }
