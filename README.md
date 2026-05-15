@@ -16,7 +16,6 @@
 * CommonTest - общий настроечный класс для тестов
 
 ## Вспомогательные классы
-* BrowserFactory - в классе описан фабричный метод для создания драйверов под разные браузеры
 * CommonTest - общий настроечный класс для выполнения перед и после всех тестов
 * AdInfoPage, EditAdPage, LoginPage, MainPage, PostAnAdPage, RegistrationPage - классы тестируемых страниц сервиса
 * CommonPage - общий настроечный класс для страниц AdInfoPage, EditAdPage, LoginPage, MainPage, PostAnAdPage, RegistrationPage
